@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dying Gods — Museum Walkthrough</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(3rem, 8vw, 7.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-indent: 0.35em;
+      margin-bottom: 0.5em;
+    }
+
+    .hero-subtitle {
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3rem;
+    }
+
+    .placeholder-block {
+      max-width: 680px;
+      width: 100%;
+      padding: 0 1rem;
+      color: var(--white);
+      font-style: normal;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .placeholder-block p + p {
+      margin-top: 1.6rem;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.35;
+      animation: bob 2.5s ease-in-out infinite;
+    }
+
+    .scroll-cue span {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── GALLERY SECTION ── */
+    .gallery-section {
+      min-height: 100vh;
+      padding: 6rem 2rem 8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gallery-heading {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5rem;
+    }
+
+    /* ── DIAMOND LAYOUT ── */
+    .circle-container {
+      position: relative;
+      width: min(920px, 95vw);
+      height: min(920px, 95vw);
+      margin: 0 auto;
+    }
+
+    .artifact-card {
+      position: absolute;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease;
+    }
+
+    /* Diamond: top, right, bottom, left */
+    .artifact-card:nth-child(2) { top: 22%; left: 50%; }   /* top */
+    .artifact-card:nth-child(3) { top: 50%; left: 83%; }   /* right — Canaanite */
+    .artifact-card:nth-child(4) { top: 91%; left: 50%; }   /* bottom */
+    .artifact-card:nth-child(5) { top: 50%; left: 17%; }   /* left — Greek */
+
+    /* Norse image is a photo; scale it down to sit flush with the other icons */
+    .artifact-card:nth-child(4) .artifact-img-wrap {
+      width: 200px;
+      height: 200px;
+    }
+
+    .artifact-card:hover { transform: translate(-50%, -50%) scale(1.06); }
+
+    /* Image area — just a plain box, drop your <img src="..."> inside */
+    .artifact-img-wrap {
+      width: 300px;
+      height: 300px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artifact-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(201,168,76,0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .artifact-card:hover .artifact-img-wrap img {
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.65)) drop-shadow(0 0 18px rgba(201,168,76,0.25));
+    }
+
+    /* Label box */
+    .artifact-label {
+      width: 300px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 0.55rem 0.7rem;
+      text-align: center;
+    }
+
+    .artifact-culture {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .artifact-myth {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(240,236,228,0.65);
+      line-height: 1.3;
+    }
+
+    /* Center ring decoration */
+    .circle-center {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.1);
+      pointer-events: none;
+    }
+
+    .circle-center::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.06);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <h1 class="hero-title">Dying Gods</h1>
+    <p class="hero-subtitle">A Virtual Exhibit</p>
+    <div class="divider"></div>
+
+    <div class="placeholder-block">
+      <p>Death is a concept that humanity is intimately familiar with. It is the basis of primal fear, the logical conclusion to one's time spent on earth. As much as humans understand death's inevitability, this knowledge alone provides no comfort – death, and what comes after, is still shrouded in mystery. Across cultures, mythological frameworks have been developed that seek to explain the mystery behind death. A recurring theme in mythology that encapsulates humanity's attitude towards our finality is the death of a god. Dying gods offer an explanation of how a culture perceives death. This perception is not just on an individual level; when a god dies in myth, it conveys beliefs in how the universe is ordered. For thousands of years, humans have used dying gods as a framework to understand the greater cosmic order they participate in. This framework assuages anxiety about the uncertainties of life – changing seasons, violence, conflict – and in some cultures, provides a guideline to achieve a favorable afterlife.</p>
+      <p>This virtual exhibit explores four myths of dying gods – Baal of Canaanite myth, Osiris of Egyptian myth, Dionysus of Orphic Greek myth, and Baldr of Norse myth – and examines the innate cultural anxieties towards death that each myth seeks to answer.</p>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Explore</span>
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="1.5">
+        <path d="M7 2 L7 18 M1 12 L7 20 L13 12"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery-section">
+    <p class="gallery-heading">The Four Cultures</p>
+
+    <div class="circle-container">
+      <div class="circle-center"></div>
+
+      <!-- Card 1 — Top Left -->
+      <a class="artifact-card" href="artifact-1.html">
+        <div class="artifact-img-wrap">
+          <img src="osiris remove-bg-io.png" alt="Artifact 1"/>
+          <!-- Replace src="" with your image path, e.g. src="images/artifact1.jpg" -->
+        </div>
+        <div class="artifact-label">
+          <p class="artifact-culture">Egyptian</p>
+          <p class="artifact-myth">The Great Hymn to Osiris</p>
+        </div>
+      </a>
+
+      <!-- Card 2 — Top Right -->
+      <a class="artifact-card" href="artifact-2.html">
+        <div class="artifact-img-wrap">
+          <img src="baal remove-bg-io.png" alt="Artifact 2"/>
+          <!-- Replace src="" with your image path, e.g. src="images/artifact2.jpg" -->
+        </div>
+        <div class="artifact-label">
+          <p class="artifact-culture">Canaanite</p>
+          <p class="artifact-myth">The Baal Cycle</p>
+        </div>
+      </a>
+
+      <!-- Card 3 — Bottom Left -->
+      <a class="artifact-card" href="artifact-3.html">
+        <div class="artifact-img-wrap">
+          <img src="baldr.jpg" alt="Artifact 3"/>
+          <!-- Replace src="" with your image path, e.g. src="images/artifact3.jpg" -->
+        </div>
+        <div class="artifact-label">
+          <p class="artifact-culture">Norse</p>
+          <p class="artifact-myth">Prose Edda</p>
+        </div>
+      </a>
+
+      <!-- Card 4 — Bottom Right -->
+      <a class="artifact-card" href="artifact-4.html">
+        <div class="artifact-img-wrap">
+          <img src="dionysus remove-bg-io.png" alt="Artifact 4"/>
+          <!-- Replace src="" with your image path, e.g. src="images/artifact4.jpg" -->
+        </div>
+        <div class="artifact-label">
+          <p class="artifact-culture">Greek</p>
+          <p class="artifact-myth">Orphism</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>

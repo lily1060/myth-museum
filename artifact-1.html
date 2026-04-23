@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[ Artifact Title ] — Museum Walkthrough</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-back:hover { opacity: 0.65; }
+
+    .nav-back svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+
+    .nav-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.4);
+    }
+
+    /* ── ARTIFACT HERO ── */
+    .artifact-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .artifact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .artifact-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-subtitle {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      font-style: normal;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Enlarged image area */
+    .artifact-img-wrap {
+      width: min(520px, 90vw);
+      height: min(420px, 70vw);
+      background: transparent;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artifact-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(201,168,76,0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .artifact-img-wrap img:hover {
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.65)) drop-shadow(0 0 20px rgba(201,168,76,0.25));
+    }
+
+    .img-caption {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.8);
+      margin-top: 1.8rem;
+      margin-bottom: 4rem;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 0.65rem 1.4rem;
+      max-width: 500px;
+    }
+
+    /* ── BODY CONTENT ── */
+    .artifact-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    .placeholder-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(201,168,76,0.35);
+      border-radius: 2px;
+      padding: 1.6rem 2rem;
+      color: var(--white);
+      font-style: normal;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .placeholder-block p {
+      text-indent: 2.5em;
+      margin: 0;
+    }
+
+    .placeholder-block a.cite {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .placeholder-block a.cite:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="index.html">
+      <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12"/></svg>
+      Back to Exhibition
+    </a>
+    <span class="nav-title">Osiris</span>
+  </nav>
+
+  <!-- ── ARTIFACT HERO ── -->
+  <section class="artifact-hero">
+    <p class="artifact-eyebrow">Egyptian</p>
+    <h1 class="artifact-title">The Great Hymn to Osiris</h1>
+    <p class="artifact-subtitle">The death of Osiris</p>
+
+    <div class="artifact-img-wrap">
+      <img src="osiris remove-bg-io.png" alt="Artifact"/>
+      <!-- Replace src="" with your image path, e.g. src="images/artifact1.jpg" -->
+    </div>
+
+    <p class="img-caption">Statuette of Osiris, 664–332 BC. Displayed in The Met Fifth Avenue, New York City.</p>
+  </section>
+
+  <!-- ── BODY TEXT ── -->
+  <article class="artifact-body">
+    <div class="divider"></div>
+    <div class="placeholder-block">
+      <p>In Egyptian mythology, Osiris is the god of the afterlife, the dead, fertility, and resurrection. Osiris is one of the most influential gods in the ancient Egyptian pantheon – he plays a central role in religious and social beliefs pertaining to divine succession, kingship, agricultural cycles, and most notably, what comes after death.</p>
+      <p>How Osiris came to rule the afterlife is described in the Great Hymn to Osiris, an Egyptian text dating to the 18<sup>th</sup> dynasty around 1450 BCE. In the hymn, Osiris is a primeval god, the son of earth god Geb and sky goddess Nut. He is the king of Egypt and rules alongside his queen Isis, a goddess with strong magical abilities. Osiris is revered as a king and is loved by the people of Egypt and the gods themselves: "The offering has come out for him, according to the command of Geb, and the Ennead of gods adores him…The united Two Lands adore him when his majesty approaches, the noble spirit who presides the nobles, the firm of rank, who establishes government, the good leader of the Ennead of gods, gracious of face" (<a class="cite" href="bibliography.html#lopez-ruiz">López-Ruiz 443</a>). Osiris's brother Set, the god of chaos and violence, is jealous of Osiris and plots to murder him. Set kills Osiris and dismembers his body, scattering his remains across the Nile. Isis searches for and retrieves the remains, and alongside gods Anubis and Thoth, restores Osiris's body using mummification. Osiris is revived long enough to conceive a son with Isis. Afterwards, Osiris returns to Duat – the Egyptian underworld – and becomes ruler of the afterlife. His son, Horus, becomes king of Egypt, and performs funerary rites and gives offerings to his father.</p>
+      <p>Osiris's death was instrumental in defining Egyptian beliefs of cosmic order. For one, his death established divine kingship. Being a king had implications on a social and cosmic level (<a class="cite" href="bibliography.html#frankfort">Frankfort 146</a>); the right to rule was derived from an innate connection to the gods. Beyond an understanding of kingship, Osiris's death demonstrated a critical concept: righteousness in life is rewarded in death. Osiris, having lived a righteous life, was rewarded with eternal dominion of the afterlife. He was essentially restored to life and given justice following his death; this established a path that even ordinary people would be able to follow (<a class="cite" href="bibliography.html#smith">Smith 3</a>).</p>
+      <p>Egyptian mythology heavily emphasized the importance of maintaining both the <em>corporeal self</em> and <em>social self</em> to achieve a favorable afterlife; upon death both parts are severed, but proper maintenance of the physical body and the "soul" ensured that the whole self would be reunited in the afterlife (<a class="cite" href="bibliography.html#smith">Smith 2</a>). The <em>social self</em> is maintained through righteousness in life; the <em>corporeal self</em> is preserved through mummification, a ritual first established by Isis, Anubis and Thoth upon Osiris's death. The maintenance of both parts of the self is how Egyptians understood they could participate in the grander cosmic order; Osiris's death provided not only a detailed framework for this participation, but a sense of hope that efforts in life would be equitably rewarded in death. In the broader sense, Egyptian mythology helps combat the fear of death through outright denial of death itself; what comes after death, if all is done correctly, is continued survival (<a class="cite" href="bibliography.html#frankfort">Frankfort 148</a>).</p>
+    </div>
+  </article>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>

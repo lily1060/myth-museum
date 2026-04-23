@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[ Artifact Title ] — Museum Walkthrough</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-back:hover { opacity: 0.65; }
+
+    .nav-back svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+
+    .nav-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.4);
+    }
+
+    /* ── ARTIFACT HERO ── */
+    .artifact-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .artifact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .artifact-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-subtitle {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      font-style: normal;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Enlarged image area */
+    .artifact-img-wrap {
+      width: min(520px, 90vw);
+      height: min(420px, 70vw);
+      background: transparent;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artifact-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(201,168,76,0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .artifact-img-wrap img:hover {
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.65)) drop-shadow(0 0 20px rgba(201,168,76,0.25));
+    }
+
+    .img-caption {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.8);
+      margin-top: 1.8rem;
+      margin-bottom: 4rem;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 0.65rem 1.4rem;
+      max-width: 500px;
+    }
+
+    /* ── BODY CONTENT ── */
+    .artifact-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    .placeholder-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(201,168,76,0.35);
+      border-radius: 2px;
+      padding: 1.6rem 2rem;
+      color: var(--white);
+      font-style: normal;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .placeholder-block p {
+      text-indent: 2.5em;
+      margin: 0;
+    }
+
+    .placeholder-block a.cite {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .placeholder-block a.cite:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="index.html">
+      <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12"/></svg>
+      Back to Exhibition
+    </a>
+    <span class="nav-title">Baal</span>
+  </nav>
+
+  <!-- ── ARTIFACT HERO ── -->
+  <section class="artifact-hero">
+    <p class="artifact-eyebrow">Canaanite</p>
+    <h1 class="artifact-title">The Baal Cycle</h1>
+    <p class="artifact-subtitle">The death of Baal</p>
+
+    <div class="artifact-img-wrap">
+      <img src="baal remove-bg-io.png" alt="Artifact"/>
+    </div>
+
+    <p class="img-caption">An Ugaritic stone inscription of Baal with a thunderbolt. Displayed in the Mus&eacute;e du Louvre, Paris.</p>
+  </section>
+
+  <!-- ── BODY TEXT ── -->
+  <article class="artifact-body">
+    <div class="divider"></div>
+    <div class="placeholder-block">
+      <p>The deity Baal is a powerful figure in Canaanite myth. Being the god of storms, rain, and fertility, his death is one of the most culturally revealing among the dying gods of the ancient Mediterranean. The death of Baal is detailed in the Baal Cycle, an ancient epic from the Canaanite city-state Ugarit. In the epic, Baal is slain by Mot, the god of death. This plunges the world into drought and destruction until Baal is restored to power on behalf of his sister Anat, the goddess of war, who defeats Mot in battle. The Baal Cycle is critical in understanding the importance of seasonal shifts in Canaanite society, but Baal's role as a dying-and-rising god is far more than an interpretation of agricultural cycles.</p>
+      <p>Baal's death and Mot's subsequent rule can be easily misconstrued as a representation of yearly seasonal changes, but the severity of the destruction described in the Baal Cycle indicates that Mot's rule goes beyond a yearly dry spell. When ruled by Mot, the world experiences catastrophic, long-term drought – a death sentence for a society that depends on rain and fertile land for survival (<a class="cite" href="bibliography.html#oldenburg">Oldenburg 37-38</a>). The fear that Mot elicits is directly supported by his frightening depiction in Ugaritic text. Even the titular hero is afraid of him: "The mighty one, Baal, the cloud-rider was terrified…" (<a class="cite" href="bibliography.html#lopez-ruiz">López-Ruiz 174</a>). Compared to death gods in other ancient religions such as Greek and Egyptian, the Canaanite death god differs in that it is a figure of genuine dread. Death was something to be deeply feared in broader Canaanite society, especially considering that non-elites did not get to experience a pleasant afterlife (<a class="cite" href="bibliography.html#hays">Hays 115</a>).</p>
+      <p>This deep-seated fear of death is what distinguishes Baal's revival amongst other dying gods. His return is a violent conquest of death rather than an amicable transition of power. When Anat defeats Mot, she annihilates him: "She seized Death (Mot), El's son, and split him with a sword. She winnowed him with a sieve, she burned him in the fire, she ground him down with a millstone, and sowed him in the field. Birds ate what remained of him, fowl devoured his parts, the remnants called out to the remnants" (<a class="cite" href="bibliography.html#lopez-ruiz">López-Ruiz 176</a>). This violent depiction of Baal's revival in Canaanite mythology indicates that strength is the mechanism by which cosmic order is maintained. It can be inferred that this belief is woven into Ugaritic society: as a vassal state for the Hittites, individual strength and might in battle are culturally valued. Thus, a fear of death and an uncertain afterlife is combatted by a belief that strength will be rewarded in life. While dying gods in other religions offer hope of personal salvation, Canaanite (and broader Mesopotamian) mythology depicted an innate understanding that individual salvation after death is denied (<a class="cite" href="bibliography.html#frankfort">Frankfort 148</a>); hence, Baal is less a framework in approaching death, but a cathartic release from its inevitability.</p>
+    </div>
+  </article>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>

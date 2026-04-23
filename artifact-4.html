@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[ Artifact Title ] — Museum Walkthrough</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-back:hover { opacity: 0.65; }
+
+    .nav-back svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+
+    .nav-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.4);
+    }
+
+    /* ── ARTIFACT HERO ── */
+    .artifact-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .artifact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .artifact-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-subtitle {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      font-style: normal;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Enlarged image area */
+    .artifact-img-wrap {
+      width: min(520px, 90vw);
+      height: min(420px, 70vw);
+      background: transparent;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artifact-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(201,168,76,0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .artifact-img-wrap img:hover {
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.65)) drop-shadow(0 0 20px rgba(201,168,76,0.25));
+    }
+
+    .img-caption {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.8);
+      margin-top: 1.8rem;
+      margin-bottom: 4rem;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 0.65rem 1.4rem;
+      max-width: 500px;
+    }
+
+    /* ── BODY CONTENT ── */
+    .artifact-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    .placeholder-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(201,168,76,0.35);
+      border-radius: 2px;
+      padding: 1.6rem 2rem;
+      color: var(--white);
+      font-style: normal;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .placeholder-block p {
+      text-indent: 2.5em;
+      margin: 0;
+    }
+
+    .placeholder-block a.cite {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .placeholder-block a.cite:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="index.html">
+      <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12"/></svg>
+      Back to Exhibition
+    </a>
+    <span class="nav-title">Orphism</span>
+  </nav>
+
+  <!-- ── ARTIFACT HERO ── -->
+  <section class="artifact-hero">
+    <p class="artifact-eyebrow">Greek</p>
+    <h1 class="artifact-title">Orphism</h1>
+    <p class="artifact-subtitle">The death of Dionysus</p>
+
+    <div class="artifact-img-wrap">
+      <img src="dionysus remove-bg-io.png" alt="Artifact"/>
+    </div>
+
+    <p class="img-caption">Marble statue of Dionysus as a young man, 2<sup>nd</sup> century AD. Displayed at the National Museum of Scotland.</p>
+  </section>
+
+  <!-- ── BODY TEXT ── -->
+  <article class="artifact-body">
+    <div class="divider"></div>
+    <div class="placeholder-block">
+      <p>Dionysus, the Greek god of wine and festivity, is a well-known member of the Greek pantheon. While most modern interpretations of Dionysus primarily associate him with drunkenness and revelry, there exists a deviation from classic Greek myth that puts Dionysus in a more central role: Orphism. Based on the literature attributed to the mythical poet Orpheus, Orphism is a set of ancient Greek religious beliefs centered around the death of infant Dionysus. The Orphic myth is preserved in fragmentary texts, including the Derveni Papyrus, an Orphic text dating back to the fourth century BCE (<a class="cite" href="bibliography.html#lopez-ruiz">López-Ruiz 48</a>).</p>
+      <p>Born from Zeus and Persephone, Dionysus was set to inherit dominion over the cosmos and was chosen by Zeus to be his successor. This angered his wife Hera, who then sent Titans to lure and murder infant Dionysus. The titans dismembered and consumed him; when Zeus heard of this, he killed the Titans with a thunderbolt. From their ashes humanity was born, with the remnants of Dionysus (the divine) forming the soul, and the remnants of the Titans forming the physical body (<a class="cite" href="bibliography.html#mureddu">Mureddu 93</a>). Dionysus is revived using his surviving heart; in one version of Orphic myth, Zeus consumes the heart and Dionysus is reborn from his thigh, while in another version, the heart is consumed by Zeus's lover Semele, who then conceives Dionysus.</p>
+      <p>The Titan part of a human is believed to keep the soul in bondage. In Orphic mystery cults, a primary belief is that redemption and subsequently a blissful afterlife can be achieved by purifying oneself of their titanic nature (<a class="cite" href="bibliography.html#mureddu">Mureddu 94</a>). This belief in individual purification indicates that the Orphic tradition identified the divine not in the forces of nature or society, but within oneself (<a class="cite" href="bibliography.html#frankfort">Frankfort 149</a>); that every person carries within themselves the capacity for transcendence and the capacity for corruption. The focus on individual salvation in Orphic mystery cults is a distinct shift from the response to dying gods in other cultures: in Egyptian, Mesopotamian, and Norse religions, dying gods are representative of a grander cosmic order, and the implications of divine death are felt communally within a particular society or culture. Orphic myth offers relief from the fear of death by putting one's deliverance into their own hands: salvation is not granted by the gods nor determined by the circumstances of one's birth or death, but is individually earned through self-purification.</p>
+    </div>
+  </article>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>

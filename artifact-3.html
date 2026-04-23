@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[ Artifact Title ] — Museum Walkthrough</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-back:hover { opacity: 0.65; }
+
+    .nav-back svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+
+    .nav-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.4);
+    }
+
+    /* ── ARTIFACT HERO ── */
+    .artifact-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .artifact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .artifact-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-subtitle {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      font-style: normal;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Enlarged image area */
+    .artifact-img-wrap {
+      width: min(520px, 90vw);
+      height: min(420px, 70vw);
+      background: transparent;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artifact-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(201,168,76,0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .artifact-img-wrap img:hover {
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.65)) drop-shadow(0 0 20px rgba(201,168,76,0.25));
+    }
+
+    .img-caption {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.8);
+      margin-top: 1.8rem;
+      margin-bottom: 4rem;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 0.65rem 1.4rem;
+      max-width: 500px;
+    }
+
+    /* ── BODY CONTENT ── */
+    .artifact-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    .placeholder-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(201,168,76,0.35);
+      border-radius: 2px;
+      padding: 1.6rem 2rem;
+      color: var(--white);
+      font-style: normal;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .placeholder-block p {
+      text-indent: 2.5em;
+      margin: 0;
+    }
+
+    .placeholder-block a.cite {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .placeholder-block a.cite:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="index.html">
+      <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12"/></svg>
+      Back to Exhibition
+    </a>
+    <span class="nav-title">Baldr</span>
+  </nav>
+
+  <!-- ── ARTIFACT HERO ── -->
+  <section class="artifact-hero">
+    <p class="artifact-eyebrow">Norse</p>
+    <h1 class="artifact-title">Prose Edda</h1>
+    <p class="artifact-subtitle">The death of Baldr</p>
+
+    <div class="artifact-img-wrap">
+      <img src="baldr.jpg" alt="Artifact"/>
+    </div>
+
+    <p class="img-caption">An illustration from an 18<sup>th</sup> century Icelandic manuscript of the blind god H&ouml;&eth;r killing Baldr.</p>
+  </section>
+
+  <!-- ── BODY TEXT ── -->
+  <article class="artifact-body">
+    <div class="divider"></div>
+    <div class="placeholder-block">
+      <p>In many religions, dying gods often represent fertility and cyclical rebirth. The death of the god Baldr Norse mythology stands in stark contrast – his death is a tragedy that catalyzes the end of the world.</p>
+      <p>Baldr's death is described in the Prose Edda, a 13<sup>th</sup>-century Icelandic text compiled by author Snorri Sturluson. Baldr, the son of Odin, is beloved among the Aesir (the Norse pantheon): "'The second son of Odin is Baldr, and good things are to be said of him. He is best, and all praise him; he is so fair of feature, and so bright, that light shines from him… He is the wisest of the Aesir, and the fairest-spoken and most gracious…'" (<a class="cite" href="bibliography.html#sturluson">Sturluson 36</a>). After having prophetic dreams about his death, Baldr voices his concerns to his mother Frigg, who makes every tangible object on earth vow to never harm him. All objects made this vow except for mistletoe. His luck is then tested by other gods – they throw weapons at him, which cause him no harm. When the trickster god Loki hears of this, he fashions a spear made of mistletoe and gives it to Baldr's brother, the blind god Höðr, who throws it at Baldr and unknowingly kills him. The Aesir are devastated. Baldr's death is permanent, and it sparks a feud between the Aesir and the Jötnar – giants who serve as agents of chaos, of which Loki is descended from – that eventually accelerates into Ragnarök, the destruction of the world.</p>
+      <p>Early Norse society was well acquainted with death. A valiant death was sought after by those who wished to enter Valhalla, a warrior's paradise with eternal battle and camaraderie. Bloodfeud was a common solution to disputes, especially concerning familial vengeance. The death of Baldr, however, was not met with warrior's revelry. His death presented an unsolvable problem: vengeance is needed, but how can it be achieved when a son kills his own brother (<a class="cite" href="bibliography.html#lindow-tears">Lindow, <em>The Tears of the Gods</em>, 160</a>)? The answer, in Norse mythology, is that it cannot. Patrilineal bonds and blood obligations were the foundations of order in Norse society. The Aesir derive their authority from their lineage; it is why Loki, despite being blood brothers with Odin, is only considered a jötunn and not Aesir. Patrilineage governs personal honor and the order of the universe. The death of Baldr fundamentally undermined this governance, and his fraternal relationship with his killer linked his death to the end of cosmic order (<a class="cite" href="bibliography.html#lindow-interpreting">Lindow, <em>Interpreting Baldr</em>, 170-171</a>).</p>
+      <p>What Baldr's death reveals is that the source of existential dread in Norse society was not death itself, but the collapse of codes that give death meaning. Death was navigable: a favorable outcome could be achieved through strict adherence to honor codes. When those codes break down, there is no framework left to contain the chaos that follows.</p>
+    </div>
+  </article>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>

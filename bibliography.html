@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bibliography — Dying Gods</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f0ece4;
+      --gold: #c9a84c;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--gold);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-back:hover { opacity: 0.65; }
+
+    .nav-back svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+
+    .nav-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.4);
+    }
+
+    /* ── HEADER ── */
+    .bib-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .bib-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .bib-eyebrow {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .bib-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    /* ── BIBLIOGRAPHY BODY ── */
+    .bib-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    .bib-list {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .bib-list p {
+      padding-left: 2.5em;
+      text-indent: -2.5em;
+    }
+
+    .bib-list a {
+      color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.6);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-back" href="index.html">
+      <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12"/></svg>
+      Back to Exhibition
+    </a>
+    <span class="nav-title">Dying Gods</span>
+  </nav>
+
+  <section class="bib-header">
+    <p class="bib-eyebrow">Works Cited</p>
+    <h1 class="bib-title">Bibliography</h1>
+  </section>
+
+  <article class="bib-body">
+    <div class="divider"></div>
+    <div class="bib-list">
+
+      <p id="frankfort">Frankfort, Henri. "The Dying God." <em>Journal of the Warburg and Courtauld Institutes</em>, vol. 21, no. 3/4, 1958, pp. 141–51. JSTOR, <a href="https://doi.org/10.2307/750820">https://doi.org/10.2307/750820</a>.</p>
+
+      <p id="hays">Hays, Christopher B. <em>Death in the Iron Age II and in First Isaiah</em>. Mohr Siebeck, 2011.</p>
+
+      <p id="lindow-interpreting">Lindow, John. "Interpreting Baldr, the Dying God." <em>Australian Academy of the Humanities, Proceedings</em>, vol. 18, 1993, pp. 156–171.</p>
+
+      <p id="lindow-tears">Lindow, John. "The Tears of the Gods: A Note on the Death of Baldr in Scandinavian Mythology." <em>The Journal of English and Germanic Philology</em>, vol. 101, no. 2, 2002, pp. 155–69. JSTOR, <a href="http://www.jstor.org/stable/27712205">http://www.jstor.org/stable/27712205</a>.</p>
+
+      <p id="lopez-ruiz">López-Ruiz, Carolina. <em>Gods, Heroes, and Monsters: A Sourcebook of Greek, Roman, and Near Eastern Myths in Translation</em>. Oxford University Press, 2014.</p>
+
+      <p id="mureddu">Mureddu, Nicola. "A Dark Dionysus: The Transformation of a Greek God between the Bronze and Iron Age." <em>Rosetta</em>, vol. 22, 2018, pp. 90–111.</p>
+
+      <p id="oldenburg">Oldenburg, Ulf. <em>The Conflict between El and Baʼal in Canaanite Religion</em>. E.J. Brill, 1969.</p>
+
+      <p id="smith">Smith, Mark. "Osiris and the Deceased." <em>UCLA Encyclopedia of Egyptology</em>, edited by Jacco Dieleman and Willeke Wendrich, University of California, Los Angeles, 2008, escholarship.org/uc/item/29r70244.</p>
+
+      <p id="sturluson">Sturluson, Snorri. <em>The Prose Edda</em>. Translated by Arthur Gilchrist Brodeur, The American-Scandinavian Foundation / Oxford University Press, 1916.</p>
+
+    </div>
+  </article>
+
+  <footer>Lily Gravlin &nbsp;&middot;&nbsp; CLT2375 &nbsp;&middot;&nbsp; Section 005</footer>
+
+</body>
+</html>
